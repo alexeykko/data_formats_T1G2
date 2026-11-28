@@ -1,0 +1,47 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "http://example.org/schemas/json/schema-2",
+    "description": "Schema with bank as a root",
+    "type":"array",
+    "items": {
+        "type":"object",
+        "properties": {
+            "BankID":{
+                "type":"string",
+                "format": "iri",
+                "pattern": "^http://example\\.org/resource/pages/.*$"
+            },
+            "name":{
+                "type":"string"
+            },
+            "bank_number":{
+                "type":"integer",
+                "minimum": 1000,
+                "maximum": 9999
+            },
+            "Branches":{
+                "type":"array",
+                "items": {
+                    "type":"object",
+                    "properties": {
+                        "BranchID":{
+                            "type":"string",
+                            "format": "iri",
+                            "pattern": "^http://example\\.org/resource/pages/.*$"
+                        },
+                        "opening_hour":{
+                            "type":"string",
+                            "format": "time"
+                        },
+                        "closing_hour":{
+                            "type":"string",
+                            "format": "time"
+                        }
+                    },"required": ["BranchID", "opening_hour", "closing_hour"]
+                }
+            }
+        },"required": ["BankID", "name", "bank_number"]
+    }
+
+
+}
