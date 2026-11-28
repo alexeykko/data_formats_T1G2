@@ -1,7 +1,7 @@
 {
     "$schema": "./../schemas/schema-1.json",
     "$id": "http://example.org/schemas/json/data-1",
-    "Banks": [
+    "Clients": [
         {
             "ClientID": "https://example.org/resource/pages/client1",
             "first_name": "Jan",
