@@ -2,6 +2,9 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "http://example.org/schemas/json/schema-1",
     "description": "Schema with client as a root",
+    "type": "object",
+    "properties": {
+        "Banks":{
     "type":"array",
     "items": {
         "type":"object",
@@ -9,7 +12,7 @@
             "ClientID": {
                 "type":"string",
                 "format": "iri",
-                "pattern": "^http://example\\.org/resource/pages/.*$"
+                "pattern": "^https://example\\.org/resource/pages/.*$"
             },
             "first_name":{
                 "type":"string"
@@ -36,7 +39,7 @@
                             "AccountID": {
                                 "type":"string",
                                 "format": "iri",
-                                "pattern": "^http://example\\.org/resource/pages/.*$"
+                                "pattern": "^https://example\\.org/resource/pages/.*$"
                             },
                             "number":{
                                 "type":"integer",
@@ -51,7 +54,7 @@
                             "account_at": {
                                 "type":"string",
                                 "format": "iri",
-                                "pattern": "^http://example\\.org/resource/pages/.*$"
+                                "pattern": "^https://example\\.org/resource/pages/.*$"
                             }
 
                         }
@@ -61,16 +64,15 @@
             "Banks":{
                 "type":"array",
                 "items": {
-                    "client_of":{
                     "type":"string",
                     "format": "iri",
-                    "pattern": "^http://example\\.org/resource/pages/.*$"
-                    }   
+                    "pattern": "^https://example\\.org/resource/pages/.*$"
                 }
             }
             
         },
         "required": ["ClientID", "first_name","last_name", "email"]
     }
-
+    }
+}
 }

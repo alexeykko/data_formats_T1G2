@@ -2,6 +2,9 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "http://example.org/schemas/json/schema-2",
     "description": "Schema with bank as a root",
+        "type": "object",
+    "properties": {
+        "Banks":{
     "type":"array",
     "items": {
         "type":"object",
@@ -9,7 +12,7 @@
             "BankID":{
                 "type":"string",
                 "format": "iri",
-                "pattern": "^http://example\\.org/resource/pages/.*$"
+                "pattern": "^https://example\\.org/resource/pages/.*$"
             },
             "name":{
                 "type":"string"
@@ -27,7 +30,7 @@
                         "BranchID":{
                             "type":"string",
                             "format": "iri",
-                            "pattern": "^http://example\\.org/resource/pages/.*$"
+                            "pattern": "^https://example\\.org/resource/pages/.*$"
                         },
                         "opening_hour":{
                             "type":"string",
@@ -43,5 +46,5 @@
         },"required": ["BankID", "name", "bank_number"]
     }
 
-
+        }}
 }

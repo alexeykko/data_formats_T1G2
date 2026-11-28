@@ -60,4 +60,9 @@
 
         <client_of ref="https://example.org/resource/pages/bank1"/>
     </Client>
+    <Client id="https://example.org/resource/pages/client4">
+        <first_name xml:lang="en">John</first_name>
+        <last_name xml:lang="en">Nobody</last_name>
+        <e-mail>nobody@example.com</e-mail>
+    </Client>
 </Clients>

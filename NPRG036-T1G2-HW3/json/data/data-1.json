@@ -1,0 +1,80 @@
+{
+    "$schema": "./../schemas/schema-1.json",
+    "$id": "http://example.org/schemas/json/data-1",
+    "Banks": [
+        {
+            "ClientID": "https://example.org/resource/pages/client1",
+            "first_name": "Jan",
+            "middle_name": [
+                "Josef"
+            ],
+            "last_name": "Novak",
+            "email": "novak@example.com",
+            "Accounts": [
+                {
+                    "AccountID": "https://example.org/resource/pages/acc1",
+                    "number": 789537234,
+                    "amount": 0.0,
+                    "interest": 0.03,
+                    "account_at": "https://example.org/resource/pages/bank1"
+                },
+                {
+                    "AccountID": "https://example.org/resource/pages/acc2",
+                    "number": 789537231,
+                    "amount": 60032.45,
+                    "interest": 0.039,
+                    "account_at": "https://example.org/resource/pages/bank2"
+                }
+            ],
+            "Banks": [
+                "https://example.org/resource/pages/bank1", "https://example.org/resource/pages/bank2"
+            ]
+        },
+        {
+            "ClientID": "https://example.org/resource/pages/client2",
+            "first_name": "John",
+            "last_name": "Smith",
+            "email": "smith@example.com",
+            "Accounts": [
+                {
+                    "AccountID": "https://example.org/resource/pages/acc3",
+                    "number": 600111332,
+                    "amount": 2000000.01,
+                    "interest": 0.05,
+                    "account_at": "https://example.org/resource/pages/bank3"
+                },
+                {
+                    "AccountID": "https://example.org/resource/pages/acc4",
+                    "number": 600111331,
+                    "amount": 20.12,
+                    "interest": 0.001,
+                    "account_at": "https://example.org/resource/pages/bank3"
+                }
+            ],
+            "Banks": [ "https://example.org/resource/pages/bank3" ]
+        },
+        {
+            "ClientID": "https://example.org/resource/pages/client3",
+            "first_name": "Carlos",
+            "last_name": "Sainz",
+            "middle_name": [ "Vázquez", " de Castro"],
+            "email": "sainz@example.com",
+            "Accounts": [
+                {
+                    "AccountID": "https://example.org/resource/pages/acc5",
+                    "number": 500500500,
+                    "amount": 4001.20,
+                    "interest": 0.02,
+                    "account_at": "https://example.org/resource/pages/bank1"
+                }
+            ],
+            "Banks": [ "https://example.org/resource/pages/bank1" ]
+        },
+        {
+             "ClientID": "https://example.org/resource/pages/client3",
+            "first_name": "Jonh",
+            "last_name": "Nobody",
+            "email": "nobody@example.com"
+        }
+    ]
+}

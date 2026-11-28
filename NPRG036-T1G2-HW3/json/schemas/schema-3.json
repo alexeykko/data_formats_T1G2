@@ -2,6 +2,9 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "http://example.org/schemas/json/schema-2",
     "description": "Schema with employee as a root",
+    "type": "object",
+    "properties": {
+    "Banks":{
     "type":"array",
     "items": {
         "type":"object",
@@ -9,7 +12,7 @@
             "EmployeeID": {
                 "type":"string",
                 "format": "iri",
-                "pattern": "^http://example\\.org/resource/pages/.*$"
+                "pattern": "^https://example\\.org/resource/pages/.*$"
             },
             "first_name":{
                 "type":"string"
@@ -26,8 +29,9 @@
             "employed_at":{
                 "type":"string",
                 "format": "iri",
-                "pattern": "^http://example\\.org/resource/pages/.*$"
+                "pattern": "^https://example\\.org/resource/pages/.*$"
             }
         },"required": ["EmployeeID", "first_name", "last_name"]
     }
+}}
 }
