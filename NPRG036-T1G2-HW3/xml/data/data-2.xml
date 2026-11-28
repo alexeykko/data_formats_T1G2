@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Banks xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schema-2.xsd">
+<Banks xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="./../schemas/schema-2.xsd">
     <Bank id="https://example.org/resource/pages/bank1">
         <name xml:lang="en">Big Bank</name>
         <bank_number>2000</bank_number>

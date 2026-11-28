@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Clients xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schema-1.xsd">
+<Clients xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="./../schemas/schema-1.xsd">
     <Client id="https://example.org/resource/pages/client1">
         <first_name xml:lang="en">Jan</first_name>
         <middle_name xml:lang="en">Josef</middle_name>

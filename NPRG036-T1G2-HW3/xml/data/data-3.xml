@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Employees xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schema-3.xsd">
+<Employees xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="./../schemas/schema-3.xsd">
     <Employee id="https://example.org/resource/pages/empl1">
         <first_name xml:lang="en">Jack</first_name>
         <last_name xml:lang="en">Black</last_name>
