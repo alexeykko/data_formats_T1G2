@@ -31,4 +31,9 @@
         <bank_number>9090</bank_number>
         <!-- no branches in this bank -->
     </Bank>
+    <Bank id="https://example.org/resource/pages/bank4">
+        <name xml:lang="en">Empty Bank</name>
+        <bank_number>1111</bank_number>
+        <!-- no branches in this bank -->
+    </Bank>
 </Banks>

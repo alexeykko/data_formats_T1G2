@@ -1,0 +1,51 @@
+{
+    "$schema": "./../schemas/schema-2.json",
+    "$id": "http://example.org/schemas/json/data-2",
+    "Banks": [
+        {
+            "BankID": "https://example.org/resource/pages/bank1",
+            "bank_number": 2000,
+            "name": "Big Bank",
+            "Branches": [
+                {
+                    "BranchID": "https://example.org/resource/pages/branch1",
+                    "opening_hour": "09:30:00Z",
+                    "closing_hour": "16:00:00Z"
+                },
+                {
+                    "BranchID": "https://example.org/resource/pages/branch2",
+                    "opening_hour": "09:45:00Z",
+                    "closing_hour": "19:00:00Z"
+                },
+                {
+                    "BranchID": "https://example.org/resource/pages/branch3",
+                    "opening_hour": "07:00:00Z",
+                    "closing_hour": "14:30:00Z"
+                }
+            ]
+        },
+        {
+            "BankID": "https://example.org/resource/pages/bank2",
+            "bank_number": 3333,
+            "name": "International Bank",
+            "Branches": [
+                {
+                    "BranchID": "https://example.org/resource/pages/branch4",
+                    "opening_hour": "10:30:00Z",
+                    "closing_hour": "12:00:00Z"
+                }
+            ]
+        },
+        {
+            "BankID": "https://example.org/resource/pages/bank3",
+            "bank_number": 9090,
+            "name": "Western Private Bank"
+        },
+        {
+            "BankID": "https://example.org/resource/pages/bank4",
+            "bank_number": 1111,
+            "name": "Empty Bank"
+        }
+
+    ]
+}
