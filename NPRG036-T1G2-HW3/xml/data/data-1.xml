@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Clients xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schema-1.xsd">
+    <Client id="https://example.org/resource/pages/client1">
+        <first_name xml:lang="en">Jan</first_name>
+        <middle_name xml:lang="en">Josef</middle_name>
+        <last_name xml:lang="en">Novak</last_name>
+        <e-mail>novak@example.com</e-mail>
+
+        <Account id="https://example.org/resource/pages/acc1">
+            <number>789537234</number>
+            <amount>0.0</amount>
+            <interest>0.03</interest>
+            <account_at ref="https://example.org/resource/pages/bank1"/>
+        </Account>
+        <Account id="https://example.org/resource/pages/acc2">
+            <number>789537231</number>
+            <amount>60032.45</amount>
+            <interest>0.039</interest>
+            <account_at ref="https://example.org/resource/pages/bank2"/>
+        </Account>
+
+        <client_of ref="https://example.org/resource/pages/bank1"/>
+        <client_of ref="https://example.org/resource/pages/bank2"/>
+    </Client>
+
+    <Client id="https://example.org/resource/pages/client2">
+        <first_name xml:lang="en">John</first_name>
+        <last_name xml:lang="en">Smith</last_name>
+        <e-mail>smith@example.com</e-mail>
+
+        <Account id="https://example.org/resource/pages/acc3">
+            <number>600111332</number>
+            <amount>2000000.01</amount>
+            <interest>0.05</interest>
+            <account_at ref="https://example.org/resource/pages/bank3"/>
+        </Account>
+        <Account id="https://example.org/resource/pages/acc4">
+            <number>600111331</number>
+            <amount>20.12</amount>
+            <interest>0.001</interest>
+            <account_at ref="https://example.org/resource/pages/bank3"/>
+        </Account>
+
+        <client_of ref="https://example.org/resource/pages/bank3"/>
+    </Client>
+
+    <Client id="https://example.org/resource/pages/client3">
+        <first_name xml:lang="en">Carlos</first_name>
+        <middle_name xml:lang="en">Vázquez</middle_name>
+        <middle_name xml:lang="en"> de Castro</middle_name>
+        <last_name xml:lang="en">Sainz</last_name>
+        <e-mail>sainz@example.com</e-mail>
+
+        <Account id="https://example.org/resource/pages/acc5">
+            <number>500500500</number>
+            <amount>4001.20</amount>
+            <interest>0.02</interest>
+            <account_at ref="https://example.org/resource/pages/bank1"/>
+        </Account>
+
+        <client_of ref="https://example.org/resource/pages/bank1"/>
+    </Client>
+</Clients>

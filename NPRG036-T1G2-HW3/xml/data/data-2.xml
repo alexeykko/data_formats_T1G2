@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Banks xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="schema-2.xsd">
+    <Bank id="https://example.org/resource/pages/bank1">
+        <name xml:lang="en">Big Bank</name>
+        <bank_number>2000</bank_number>
+        <Branch id="https://example.org/resource/pages/branch1">
+            <opening_hour>09:30:00Z</opening_hour>
+            <closing_hour>16:00:00Z</closing_hour>
+        </Branch>
+        <Branch id="https://example.org/resource/pages/branch2">
+            <opening_hour>09:45:00Z</opening_hour>
+            <closing_hour>19:00:00Z</closing_hour>
+        </Branch>
+        <Branch id="https://example.org/resource/pages/branch3">
+            <opening_hour>07:00:00Z</opening_hour>
+            <closing_hour>14:30:00Z</closing_hour>
+        </Branch>
+    </Bank>
+
+    <Bank id="https://example.org/resource/pages/bank2">
+        <name xml:lang="en">International Bank</name>
+        <bank_number>3333</bank_number>
+        <Branch id="https://example.org/resource/pages/branch4">
+            <opening_hour>10:30:00Z</opening_hour>
+            <closing_hour>12:00:00Z</closing_hour>
+        </Branch>
+    </Bank>
+
+    <Bank id="https://example.org/resource/pages/bank3">
+        <name xml:lang="en">Western Private Bank</name>
+        <bank_number>9090</bank_number>
+        <!-- no branches in this bank -->
+    </Bank>
+</Banks>
