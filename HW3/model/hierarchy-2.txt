@@ -1,0 +1,24 @@
+@startuml
+skinparam linetype ortho
+skinparam nodesep 90
+skinparam ranksep 90
+
+
+
+together {
+  class Bank {
+    +id
+    +name
+    +bank number
+  }
+  class Branch {
+    +id
+    +opening hour
+    +closing hour
+  }
+}
+
+
+
+Bank "1..1" --> "0..*" Branch : has_branch
+@enduml

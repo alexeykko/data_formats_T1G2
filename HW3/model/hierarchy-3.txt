@@ -1,0 +1,26 @@
+@startuml
+skinparam linetype ortho
+skinparam nodesep 90
+skinparam ranksep 90
+
+
+
+together {
+  class Employee {
+    +id
+    +first name
+    +middle name [0..*]
+    +last name
+  }
+}
+
+class Branch {
+  +id
+  +opening hour
+  +closing hour
+}
+
+
+
+Employee "0..*" --> "0..1" Branch : employed_at
+@enduml
