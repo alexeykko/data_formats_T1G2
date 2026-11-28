@@ -1,0 +1,29 @@
+{
+    "$schema": "./../schemas/schema-3.json",
+    "$id": "http://example.org/schemas/json/data-3",
+    "Employees": [
+        {
+            "EmployeeID": "https://example.org/resource/pages/empl1",
+            "first_name": "Jack",
+            "last_name": "Black",
+            "employed_at": "https://example.org/resource/pages/branch2"
+        },
+        {
+            "EmployeeID": "https://example.org/resource/pages/empl2",
+            "first_name": "Trevor",
+            "last_name": "Smith",
+            "employed_at": "https://example.org/resource/pages/branch2"
+        },
+        {
+            "EmployeeID": "https://example.org/resource/pages/empl3",
+            "first_name": "Jane",
+            "last_name": "Smith",
+            "employed_at": "https://example.org/resource/pages/branch4"
+        },
+        {
+            "EmployeeID": "https://example.org/resource/pages/empl4",
+            "first_name": "Josh",
+            "last_name": "Williams"
+        }
+    ]
+}
