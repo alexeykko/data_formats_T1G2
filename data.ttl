@@ -1,0 +1,125 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.org/vocabulary/> .
+@prefix ex2: <https://example.org/resource/pages/>.
+
+ex2:bank1 a ex:Bank;
+    ex:bank_number 2000;
+    ex:name "Big Bank"@en.
+
+
+ex2:bank2 a ex:Bank;
+    ex:bank_number 3333;
+    ex:name "International Bank"@en.
+
+ex2:bank3 a ex:Bank;
+    ex:bank_number 9090;
+    ex:name "Western Private Bank"@en.
+
+ex2:bank4 a ex:Bank;
+    ex:bank_number 1111;
+    ex:name "Empty Bank"@en.
+
+ex2:client1 a ex:Client;
+    ex:first_name "Jan"@en;
+    ex:last_name "Novak"@en;
+    ex:middle_name "Josef"@en;
+    foaf:mbox <mailto:novak@example.com>.
+
+ex2:client2 a ex:Client;
+    ex:first_name "John"@en;
+    ex:last_name "Smith"@en;
+    foaf:mbox <mailto:smith@example.com>.
+
+ex2:client3 a ex:Client;
+    ex:first_name "Carlos"@en;
+    ex:last_name "Sainz"@en;
+    ex:middle_name "Vázquez"@en;
+    ex:middle_name " de Castro"@en;
+    foaf:mbox <mailto:sainz@example.com>.
+
+ex2:client4 a ex:Client;
+    ex:first_name "John"@en;
+    ex:last_name "Nobody"@en;
+    foaf:mbox <mailto:nobody@example.com>.
+
+ex2:empl1 a ex:Employee;
+    ex:first_name "Jack"@en;
+    ex:last_name "Black"@en;
+    ex:employed_at ex2:branch2.
+
+ex2:empl2 a ex:Employee;
+    ex:first_name "Trevor"@en;
+    ex:last_name "Smith"@en;
+    ex:employed_at ex2:branch2.
+
+ex2:empl3 a ex:Employee;
+    ex:first_name "Jane"@en;
+    ex:last_name "Smith"@en;
+    ex:employed_at ex2:branch4.
+
+ex2:empl4 a ex:Employee;
+    ex:first_name "Josh"@en;
+    ex:last_name "Williams"@en. # no branch assinged example
+
+ex2:branch1 a ex:Branch;
+    ex:opening_hour "09:30:00Z"^^xsd:time;
+    ex:closing_hour "16:00:00Z"^^xsd:time;
+    ex:branch_of ex2:bank1.
+
+ex2:branch2 a ex:Branch;
+    ex:opening_hour "09:45:00Z"^^xsd:time;
+    ex:closing_hour "19:00:00Z"^^xsd:time;
+    ex:branch_of ex2:bank1.
+
+ex2:branch3 a ex:Branch;
+    ex:opening_hour "07:00:00Z"^^xsd:time;
+    ex:closing_hour "14:30:00Z"^^xsd:time;
+    ex:branch_of ex2:bank1.
+
+ex2:branch4 a ex:Branch;
+    ex:opening_hour "10:30:00Z"^^xsd:time;
+    ex:closing_hour "12:00:00Z"^^xsd:time;
+    ex:branch_of ex2:bank2.
+
+ex2:client1 ex:client_of ex2:bank1.
+ex2:client1 ex:client_of ex2:bank2.
+ex2:client2 ex:client_of ex2:bank3.
+ex2:client3 ex:client_of ex2:bank1.
+
+ex2:acc1 a ex:Account;
+    ex:number 789537234;
+    ex:amount 0.0;
+    ex:interest 0.03;
+    ex:account_at ex2:bank1;
+    ex:account_of ex2:client1.
+
+ex2:acc2 a ex:Account;
+    ex:number 789537231;
+    ex:amount 60032.45;
+    ex:interest 0.039;
+    ex:account_at ex2:bank2;
+    ex:account_of ex2:client1.
+
+ex2:acc3 a ex:Account;
+    ex:number 600111332;
+    ex:amount 2000000.01;
+    ex:interest 0.05;
+    ex:account_at ex2:bank3;
+    ex:account_of ex2:client2.
+
+ex2:acc4 a ex:Account;
+    ex:number 600111331;
+    ex:amount 20.12;
+    ex:interest 0.001;
+    ex:account_at ex2:bank3;
+    ex:account_of ex2:client2.
+
+ex2:acc5 a ex:Account;
+    ex:number 500500500;
+    ex:amount 4001.20;
+    ex:interest 0.02;
+    ex:account_at ex2:bank1;
+    ex:account_of ex2:client3.
