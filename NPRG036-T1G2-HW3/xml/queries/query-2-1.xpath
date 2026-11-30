@@ -1,0 +1,2 @@
+(: returns ids (single id) of banks that have bank number lower thatn 5000 and don't have a branch:)
+/Banks/Bank[bank_number<5000 and count(Branch)=0]/attribute::id

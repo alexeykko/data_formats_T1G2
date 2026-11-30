@@ -1,0 +1,2 @@
+(: lists ids of clients that have more than one account :)
+/Clients/Client[count(Account)>1]/attribute::id

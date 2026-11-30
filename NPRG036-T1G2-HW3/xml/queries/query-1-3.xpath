@@ -1,0 +1,2 @@
+(: finds bank that provide an account with interest at least 3% :)
+/Clients/Client/Account[interest>= 0.03]/account_at/attribute::ref
