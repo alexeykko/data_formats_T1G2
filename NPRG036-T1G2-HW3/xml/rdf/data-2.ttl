@@ -1,0 +1,39 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.org/vocabulary/> .
+@prefix ex2: <https://example.org/resource/pages/> .
+
+<https://example.org/resource/pages/bank1> a ex:Bank .
+<https://example.org/resource/pages/bank1> ex:name "Big Bank"@en .
+<https://example.org/resource/pages/bank1> ex:bank_number "2000"^^xsd:integer .
+<https://example.org/resource/pages/branch1> a ex:Branch .
+<https://example.org/resource/pages/branch1> ex:opening_hour "09:30:00Z"^^xsd:time .
+<https://example.org/resource/pages/branch1> ex:closing_hour "16:00:00Z"^^xsd:time .
+<https://example.org/resource/pages/branch1> ex:branch_of <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/branch2> a ex:Branch .
+<https://example.org/resource/pages/branch2> ex:opening_hour "09:45:00Z"^^xsd:time .
+<https://example.org/resource/pages/branch2> ex:closing_hour "19:00:00Z"^^xsd:time .
+<https://example.org/resource/pages/branch2> ex:branch_of <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/branch3> a ex:Branch .
+<https://example.org/resource/pages/branch3> ex:opening_hour "07:00:00Z"^^xsd:time .
+<https://example.org/resource/pages/branch3> ex:closing_hour "14:30:00Z"^^xsd:time .
+<https://example.org/resource/pages/branch3> ex:branch_of <https://example.org/resource/pages/bank1> .
+
+<https://example.org/resource/pages/bank2> a ex:Bank .
+<https://example.org/resource/pages/bank2> ex:name "International Bank"@en .
+<https://example.org/resource/pages/bank2> ex:bank_number "3333"^^xsd:integer .
+<https://example.org/resource/pages/branch4> a ex:Branch .
+<https://example.org/resource/pages/branch4> ex:opening_hour "10:30:00Z"^^xsd:time .
+<https://example.org/resource/pages/branch4> ex:closing_hour "12:00:00Z"^^xsd:time .
+<https://example.org/resource/pages/branch4> ex:branch_of <https://example.org/resource/pages/bank2> .
+
+<https://example.org/resource/pages/bank3> a ex:Bank .
+<https://example.org/resource/pages/bank3> ex:name "Western Private Bank"@en .
+<https://example.org/resource/pages/bank3> ex:bank_number "9090"^^xsd:integer .
+
+<https://example.org/resource/pages/bank4> a ex:Bank .
+<https://example.org/resource/pages/bank4> ex:name "Empty Bank"@en .
+<https://example.org/resource/pages/bank4> ex:bank_number "1111"^^xsd:integer .
+

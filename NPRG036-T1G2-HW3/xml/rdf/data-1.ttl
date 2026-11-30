@@ -1,0 +1,64 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.org/vocabulary/> .
+@prefix ex2: <https://example.org/resource/pages/> .
+
+<https://example.org/resource/pages/client1> a ex:Client .
+<https://example.org/resource/pages/client1> ex:first_name "Jan"@en .
+<https://example.org/resource/pages/client1> ex:middle_name "Josef"@en .
+<https://example.org/resource/pages/client1> ex:last_name "Novak"@en .
+<https://example.org/resource/pages/client1> foaf:mbox <mailto:novak@example.com> .
+<https://example.org/resource/pages/client1> ex:client_of <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/client1> ex:client_of <https://example.org/resource/pages/bank2> .
+<https://example.org/resource/pages/acc1> a ex:Account .
+<https://example.org/resource/pages/acc1> ex:number "789537234"^^xsd:integer .
+<https://example.org/resource/pages/acc1> ex:amount "0.0"^^xsd:decimal .
+<https://example.org/resource/pages/acc1> ex:interest "0.03"^^xsd:decimal .
+<https://example.org/resource/pages/acc1> ex:account_at <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/acc1> ex:account_of <https://example.org/resource/pages/client1> .
+<https://example.org/resource/pages/acc2> a ex:Account .
+<https://example.org/resource/pages/acc2> ex:number "789537231"^^xsd:integer .
+<https://example.org/resource/pages/acc2> ex:amount "60032.45"^^xsd:decimal .
+<https://example.org/resource/pages/acc2> ex:interest "0.039"^^xsd:decimal .
+<https://example.org/resource/pages/acc2> ex:account_at <https://example.org/resource/pages/bank2> .
+<https://example.org/resource/pages/acc2> ex:account_of <https://example.org/resource/pages/client1> .
+
+<https://example.org/resource/pages/client2> a ex:Client .
+<https://example.org/resource/pages/client2> ex:first_name "John"@en .
+<https://example.org/resource/pages/client2> ex:last_name "Smith"@en .
+<https://example.org/resource/pages/client2> foaf:mbox <mailto:smith@example.com> .
+<https://example.org/resource/pages/client2> ex:client_of <https://example.org/resource/pages/bank3> .
+<https://example.org/resource/pages/acc3> a ex:Account .
+<https://example.org/resource/pages/acc3> ex:number "600111332"^^xsd:integer .
+<https://example.org/resource/pages/acc3> ex:amount "2000000.01"^^xsd:decimal .
+<https://example.org/resource/pages/acc3> ex:interest "0.05"^^xsd:decimal .
+<https://example.org/resource/pages/acc3> ex:account_at <https://example.org/resource/pages/bank3> .
+<https://example.org/resource/pages/acc3> ex:account_of <https://example.org/resource/pages/client2> .
+<https://example.org/resource/pages/acc4> a ex:Account .
+<https://example.org/resource/pages/acc4> ex:number "600111331"^^xsd:integer .
+<https://example.org/resource/pages/acc4> ex:amount "20.12"^^xsd:decimal .
+<https://example.org/resource/pages/acc4> ex:interest "0.001"^^xsd:decimal .
+<https://example.org/resource/pages/acc4> ex:account_at <https://example.org/resource/pages/bank3> .
+<https://example.org/resource/pages/acc4> ex:account_of <https://example.org/resource/pages/client2> .
+
+<https://example.org/resource/pages/client3> a ex:Client .
+<https://example.org/resource/pages/client3> ex:first_name "Carlos"@en .
+<https://example.org/resource/pages/client3> ex:middle_name "Vázquez"@en .
+<https://example.org/resource/pages/client3> ex:middle_name " de Castro"@en .
+<https://example.org/resource/pages/client3> ex:last_name "Sainz"@en .
+<https://example.org/resource/pages/client3> foaf:mbox <mailto:sainz@example.com> .
+<https://example.org/resource/pages/client3> ex:client_of <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/acc5> a ex:Account .
+<https://example.org/resource/pages/acc5> ex:number "500500500"^^xsd:integer .
+<https://example.org/resource/pages/acc5> ex:amount "4001.20"^^xsd:decimal .
+<https://example.org/resource/pages/acc5> ex:interest "0.02"^^xsd:decimal .
+<https://example.org/resource/pages/acc5> ex:account_at <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/acc5> ex:account_of <https://example.org/resource/pages/client3> .
+
+<https://example.org/resource/pages/client4> a ex:Client .
+<https://example.org/resource/pages/client4> ex:first_name "John"@en .
+<https://example.org/resource/pages/client4> ex:last_name "Nobody"@en .
+<https://example.org/resource/pages/client4> foaf:mbox <mailto:nobody@example.com> .
+

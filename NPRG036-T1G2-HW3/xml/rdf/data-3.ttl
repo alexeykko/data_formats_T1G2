@@ -1,0 +1,26 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.org/vocabulary/> .
+@prefix ex2: <https://example.org/resource/pages/> .
+
+<https://example.org/resource/pages/empl1> a ex:Employee .
+<https://example.org/resource/pages/empl1> ex:first_name "Jack"@en .
+<https://example.org/resource/pages/empl1> ex:last_name "Black"@en .
+<https://example.org/resource/pages/empl1> ex:employed_at <https://example.org/resource/pages/branch2> .
+
+<https://example.org/resource/pages/empl2> a ex:Employee .
+<https://example.org/resource/pages/empl2> ex:first_name "Trevor"@en .
+<https://example.org/resource/pages/empl2> ex:last_name "Smith"@en .
+<https://example.org/resource/pages/empl2> ex:employed_at <https://example.org/resource/pages/branch2> .
+
+<https://example.org/resource/pages/empl3> a ex:Employee .
+<https://example.org/resource/pages/empl3> ex:first_name "Jane"@en .
+<https://example.org/resource/pages/empl3> ex:last_name "Smith"@en .
+<https://example.org/resource/pages/empl3> ex:employed_at <https://example.org/resource/pages/branch4> .
+
+<https://example.org/resource/pages/empl4> a ex:Employee .
+<https://example.org/resource/pages/empl4> ex:first_name "Josh"@en .
+<https://example.org/resource/pages/empl4> ex:last_name "Williams"@en .
+
