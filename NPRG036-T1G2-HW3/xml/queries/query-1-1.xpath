@@ -1,0 +1,2 @@
+(: Lists emails of all clients that have an account with at least 10000.0 :)
+/Clients/Client[Account[amount>10000.0]]/e-mail/text()
