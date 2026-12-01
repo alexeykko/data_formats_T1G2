@@ -1,27 +1,53 @@
 {
+    "@context": {
+        "Employees": "@graph",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "foaf": "http://xmlns.com/foaf/0.1/",
+        "ex": "http://example.org/vocabulary/",
+        "ex2": "https://example.org/resource/pages/",
+        "EmployeeID": "@id",
+        "first_name": {
+            "@id": "ex:first_name",
+            "@language": "en"
+        },
+        "last_name": {
+            "@id": "ex:last_name",
+            "@language": "en"
+        },
+        "employed_at": {
+            "@id": "ex:employed_at",
+            "@type": "@id"
+        }
+    },
     "$schema": "./../schemas/schema-3.json",
     "$id": "http://example.org/schemas/json/data-3",
     "Employees": [
         {
             "EmployeeID": "https://example.org/resource/pages/empl1",
+            "@type": "ex:Employee",
             "first_name": "Jack",
             "last_name": "Black",
             "employed_at": "https://example.org/resource/pages/branch2"
         },
         {
             "EmployeeID": "https://example.org/resource/pages/empl2",
+            "@type": "ex:Employee",
             "first_name": "Trevor",
             "last_name": "Smith",
             "employed_at": "https://example.org/resource/pages/branch2"
         },
         {
             "EmployeeID": "https://example.org/resource/pages/empl3",
+            "@type": "ex:Employee",
             "first_name": "Jane",
             "last_name": "Smith",
             "employed_at": "https://example.org/resource/pages/branch4"
         },
         {
             "EmployeeID": "https://example.org/resource/pages/empl4",
+            "@type": "ex:Employee",
             "first_name": "Josh",
             "last_name": "Williams"
         }
