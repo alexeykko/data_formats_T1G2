@@ -1,24 +1,56 @@
 {
+    "@context":{
+        "Banks": "@graph",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "foaf": "http://xmlns.com/foaf/0.1/",
+        "ex": "http://example.org/vocabulary/",
+        "ex2": "https://example.org/resource/pages/",
+        "BankID": "@id",
+        "bank_number": {
+            "@id": "ex:bank_number",
+            "@type": "xsd:integer"
+        },
+        "name": {
+            "@id": "ex:name",
+            "@language": "en"
+        },
+        "Branches": {"@reverse": "ex:branch_of"},
+        "BranchID": "@id",
+        "opening_hour":{
+            "@id": "ex:opening_hour",
+            "@type": "xsd:time"
+        },
+        "closing_hour":{
+            "@id": "ex:closing_hour",
+            "@type": "xsd:time"
+        }
+    },
     "$schema": "./../schemas/schema-2.json",
     "$id": "http://example.org/schemas/json/data-2",
     "Banks": [
         {
             "BankID": "https://example.org/resource/pages/bank1",
+            "@type": "ex:Bank",
             "bank_number": 2000,
             "name": "Big Bank",
             "Branches": [
                 {
                     "BranchID": "https://example.org/resource/pages/branch1",
+                    "@type": "ex:Branch",
                     "opening_hour": "09:30:00Z",
                     "closing_hour": "16:00:00Z"
                 },
                 {
                     "BranchID": "https://example.org/resource/pages/branch2",
+                    "@type": "ex:Branch",
                     "opening_hour": "09:45:00Z",
                     "closing_hour": "19:00:00Z"
                 },
                 {
                     "BranchID": "https://example.org/resource/pages/branch3",
+                    "@type": "ex:Branch",
                     "opening_hour": "07:00:00Z",
                     "closing_hour": "14:30:00Z"
                 }
@@ -26,11 +58,13 @@
         },
         {
             "BankID": "https://example.org/resource/pages/bank2",
+            "@type": "ex:Bank",
             "bank_number": 3333,
             "name": "International Bank",
             "Branches": [
                 {
                     "BranchID": "https://example.org/resource/pages/branch4",
+                    "@type": "ex:Branch",
                     "opening_hour": "10:30:00Z",
                     "closing_hour": "12:00:00Z"
                 }
@@ -38,11 +72,13 @@
         },
         {
             "BankID": "https://example.org/resource/pages/bank3",
+            "@type": "ex:Bank",
             "bank_number": 9090,
             "name": "Western Private Bank"
         },
         {
             "BankID": "https://example.org/resource/pages/bank4",
+            "@type": "ex:Bank",
             "bank_number": 1111,
             "name": "Empty Bank"
         }

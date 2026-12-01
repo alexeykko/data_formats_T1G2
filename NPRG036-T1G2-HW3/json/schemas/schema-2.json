@@ -4,47 +4,143 @@
     "description": "Schema with bank as a root",
         "type": "object",
     "properties": {
-        "Banks":{
-    "type":"array",
-    "items": {
-        "type":"object",
-        "properties": {
-            "BankID":{
-                "type":"string",
-                "format": "iri",
-                "pattern": "^https://example\\.org/resource/pages/.*$"
-            },
-            "name":{
-                "type":"string"
-            },
-            "bank_number":{
-                "type":"integer",
-                "minimum": 1000,
-                "maximum": 9999
-            },
-            "Branches":{
-                "type":"array",
-                "items": {
+        "@context":{
+            "type":"object",
+            "properties": {
+                "Employees":{
+                    "type":"string",
+                    "pattern": "^@graph$"
+                },
+                "rdfs":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "rdf":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "xsd":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "foaf":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "ex":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "ex2":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "name":{
                     "type":"object",
                     "properties": {
-                        "BranchID":{
-                            "type":"string",
-                            "format": "iri",
-                            "pattern": "^https://example\\.org/resource/pages/.*$"
+                        "@id":{
+                            "type":"string"
                         },
-                        "opening_hour":{
+                        "@language":{
                             "type":"string",
-                            "format": "time"
-                        },
-                        "closing_hour":{
-                            "type":"string",
-                            "format": "time"
+                            "enum": ["en", "cs"]
                         }
-                    },"required": ["BranchID", "opening_hour", "closing_hour"]
+                    },"required": ["@id", "@language"]
+                },
+                "bank_number":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "enum": ["xsd:integer"]
+                        }
+                    },"required": ["@id", "@type"]
+                },
+                "Branches":{
+                    "type": "object", 
+                    "@reverse":{
+                        "type":"string",
+                        "enum": ["ex:branch_of"]
+                    },"required": ["@reverse"]
+                },
+                "BranchID":{
+                    "type":"string",
+                    "pattern": "^@id$"
+                },
+                "opening_hour":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string",
+                            "pattern":"^ex:opening_hour$"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "pattern":"^xsd:time$"
+                        }
+                    },"required": ["@id", "@type"]
+                },
+                "closing_hour":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string",
+                            "pattern":"^ex:closing_hour$"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "pattern":"^xsd:time$"
+                        }
+                    },"required": ["@id", "@type"]
                 }
+            },"required": ["Banks","rdfs", "rdf", "xsd", "foaf", "ex", "ex2", "name","bank_number","Branches", "BranchID", "opening_hour", "closing_hour"]
+        },
+        "Banks":{
+            "type":"array",
+            "items": {
+                "type":"object",
+                "properties": {
+                    "BankID":{
+                        "type":"string",
+                        "format": "iri",
+                        "pattern": "^https://example\\.org/resource/pages/.*$"
+                    },
+                    "@type": { "type": "string" },
+                    "name":{
+                        "type":"string"
+                    },
+                    "bank_number":{
+                        "type":"integer",
+                        "minimum": 1000,
+                        "maximum": 9999
+                    },
+                    "Branches":{
+                        "type":"array",
+                        "items": {
+                            "type":"object",
+                            "properties": {
+                                "BranchID":{
+                                    "type":"string",
+                                    "format": "iri",
+                                    "pattern": "^https://example\\.org/resource/pages/.*$"
+                                },
+                                "@type": { "type": "string" },
+                                "opening_hour":{
+                                    "type":"string",
+                                    "format": "time"
+                                },
+                                "closing_hour":{
+                                    "type":"string",
+                                    "format": "time"
+                                }
+                            },"required": ["BranchID", "opening_hour", "closing_hour", "@type"]
+                        }
+                    }
+                },"required": ["BankID", "name", "bank_number","@type"]
             }
-        },"required": ["BankID", "name", "bank_number"]
-    }
-
-        }}
+        }
+    },"required": ["Banks", "@context"]
 }

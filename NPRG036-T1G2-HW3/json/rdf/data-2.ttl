@@ -1,0 +1,28 @@
+<https://example.org/resource/pages/bank1> <http://example.org/vocabulary/bank_number> "2000"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/resource/pages/bank1> <http://example.org/vocabulary/name> "Big Bank"@en .
+<https://example.org/resource/pages/bank1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocabulary/Bank> .
+<https://example.org/resource/pages/bank2> <http://example.org/vocabulary/bank_number> "3333"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/resource/pages/bank2> <http://example.org/vocabulary/name> "International Bank"@en .
+<https://example.org/resource/pages/bank2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocabulary/Bank> .
+<https://example.org/resource/pages/bank3> <http://example.org/vocabulary/bank_number> "9090"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/resource/pages/bank3> <http://example.org/vocabulary/name> "Western Private Bank"@en .
+<https://example.org/resource/pages/bank3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocabulary/Bank> .
+<https://example.org/resource/pages/bank4> <http://example.org/vocabulary/bank_number> "1111"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://example.org/resource/pages/bank4> <http://example.org/vocabulary/name> "Empty Bank"@en .
+<https://example.org/resource/pages/bank4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocabulary/Bank> .
+<https://example.org/resource/pages/branch1> <http://example.org/vocabulary/branch_of> <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/branch1> <http://example.org/vocabulary/closing_hour> "16:00:00Z"^^<http://www.w3.org/2001/XMLSchema#time> .
+<https://example.org/resource/pages/branch1> <http://example.org/vocabulary/opening_hour> "09:30:00Z"^^<http://www.w3.org/2001/XMLSchema#time> .
+<https://example.org/resource/pages/branch1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocabulary/Branch> .
+<https://example.org/resource/pages/branch2> <http://example.org/vocabulary/branch_of> <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/branch2> <http://example.org/vocabulary/closing_hour> "19:00:00Z"^^<http://www.w3.org/2001/XMLSchema#time> .
+<https://example.org/resource/pages/branch2> <http://example.org/vocabulary/opening_hour> "09:45:00Z"^^<http://www.w3.org/2001/XMLSchema#time> .
+<https://example.org/resource/pages/branch2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocabulary/Branch> .
+<https://example.org/resource/pages/branch3> <http://example.org/vocabulary/branch_of> <https://example.org/resource/pages/bank1> .
+<https://example.org/resource/pages/branch3> <http://example.org/vocabulary/closing_hour> "14:30:00Z"^^<http://www.w3.org/2001/XMLSchema#time> .
+<https://example.org/resource/pages/branch3> <http://example.org/vocabulary/opening_hour> "07:00:00Z"^^<http://www.w3.org/2001/XMLSchema#time> .
+<https://example.org/resource/pages/branch3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocabulary/Branch> .
+<https://example.org/resource/pages/branch4> <http://example.org/vocabulary/branch_of> <https://example.org/resource/pages/bank2> .
+<https://example.org/resource/pages/branch4> <http://example.org/vocabulary/closing_hour> "12:00:00Z"^^<http://www.w3.org/2001/XMLSchema#time> .
+<https://example.org/resource/pages/branch4> <http://example.org/vocabulary/opening_hour> "10:30:00Z"^^<http://www.w3.org/2001/XMLSchema#time> .
+<https://example.org/resource/pages/branch4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/vocabulary/Branch> .
