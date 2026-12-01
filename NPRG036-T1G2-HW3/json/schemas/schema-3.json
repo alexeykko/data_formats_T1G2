@@ -4,34 +4,109 @@
     "description": "Schema with employee as a root",
     "type": "object",
     "properties": {
-    "Employees":{
-    "type":"array",
-    "items": {
-        "type":"object",
-        "properties": {
-            "EmployeeID": {
-                "type":"string",
-                "format": "iri",
-                "pattern": "^https://example\\.org/resource/pages/.*$"
-            },
-            "first_name":{
-                "type":"string"
-            },
-            "middle_name":{
-                "type":"array",
-                "items": {
-                    "type":"string"
+        "@context":{
+            "type":"object",
+            "properties": {
+                "Employees":{
+                    "type":"string",
+                    "pattern": "^@graph$"
+                },
+                "rdfs":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "rdf":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "xsd":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "foaf":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "ex":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "ex2":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "first_name":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string"
+                        },
+                        "@language":{
+                            "type":"string",
+                            "enum": ["en", "cs"]
+                        }
+                    },"required": ["@id", "@language"]
+                },
+                "last_name":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string"
+                        },
+                        "@language":{
+                            "type":"string",
+                            "enum": ["en", "cs"]
+                        }
+                    },"required": ["@id", "@language"]
+                },
+                "EmployeeID":{
+                    "type":"string",
+                    "enum": ["@id"]
+                },
+                "employed_at":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "enum": ["@id"]
+                        }
+                    },"required": ["@id", "@type"]
                 }
-            },
-            "last_name":{
-                "type":"string"
-            },
-            "employed_at":{
-                "type":"string",
-                "format": "iri",
-                "pattern": "^https://example\\.org/resource/pages/.*$"
-            }
-        },"required": ["EmployeeID", "first_name", "last_name"]
+            },"required": ["Employees","rdfs", "rdf", "xsd", "foaf", "ex", "ex2", "first_name", "last_name","employed_at", "EmployeeID"]
+        },
+        "Employees":{
+        "type":"array",
+        "items": {
+            "type":"object",
+            "properties": {
+                "EmployeeID": {
+                    "type":"string",
+                    "format": "iri",
+                    "pattern": "^https://example\\.org/resource/pages/.*$"
+                },
+                "@type": { "type": "string" },
+                "first_name":{
+                    "type":"string"
+                },
+                "middle_name":{
+                    "type":"array",
+                    "items": {
+                        "type":"string"
+                    }
+                },
+                "last_name":{
+                    "type":"string"
+                },
+                "employed_at":{
+                    "type":"string",
+                    "format": "iri",
+                    "pattern": "^https://example\\.org/resource/pages/.*$"
+                }
+            },"required": ["EmployeeID", "first_name", "last_name","@type"],"additionalProperties": false
+        }
     }
-}}
+}, "required": ["@context", "Employees"]
 }
