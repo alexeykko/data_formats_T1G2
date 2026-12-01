@@ -1,18 +1,68 @@
 {
     "$schema": "./../schemas/schema-1.json",
     "$id": "http://example.org/schemas/json/data-1",
+    "@context":{
+        "Clients": "@graph",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "foaf": "http://xmlns.com/foaf/0.1/",
+        "ex": "http://example.org/vocabulary/",
+        "ex2": "https://example.org/resource/pages/",
+        "ClientID": "@id",
+        "first_name": {
+            "@id": "ex:first_name",
+            "@language": "en"
+        },
+        "last_name": {
+            "@id": "ex:last_name",
+            "@language": "en"
+        },
+        "email": {
+            "@id": "foaf:mbox",
+            "@type": "@id"
+        },
+        "middle_name": {
+            "@id": "ex:middle_name",
+            "@language": "en"
+        },
+        "Banks": {
+            "@id": "ex:client_of",
+            "@type": "@id"
+        },
+        "AccountID": "@id",
+        "Accounts": {"@reverse": "ex:account_of"},
+        "account_at": {
+            "@id": "ex:account_at",
+            "@type": "@id"
+        },
+        "number": {
+            "@id": "ex:number",
+            "@type": "xsd:integer"
+        },
+        "amount": {
+            "@id": "ex:amount",
+            "@type": "xsd:decimal"
+        },
+        "interest": {
+            "@id": "ex:interest",
+            "@type": "xsd:decimal"
+        }
+    },
     "Clients": [
         {
             "ClientID": "https://example.org/resource/pages/client1",
+            "@type": "ex:Client",
             "first_name": "Jan",
             "middle_name": [
                 "Josef"
             ],
             "last_name": "Novak",
-            "email": "novak@example.com",
+            "email": "mailto:novak@example.com",
             "Accounts": [
                 {
                     "AccountID": "https://example.org/resource/pages/acc1",
+                    "@type": "ex:Account",
                     "number": 789537234,
                     "amount": 0.0,
                     "interest": 0.03,
@@ -20,6 +70,7 @@
                 },
                 {
                     "AccountID": "https://example.org/resource/pages/acc2",
+                    "@type": "ex:Account",
                     "number": 789537231,
                     "amount": 60032.45,
                     "interest": 0.039,
@@ -32,12 +83,14 @@
         },
         {
             "ClientID": "https://example.org/resource/pages/client2",
+            "@type": "ex:Client",
             "first_name": "John",
             "last_name": "Smith",
-            "email": "smith@example.com",
+            "email": "mailto:smith@example.com",
             "Accounts": [
                 {
                     "AccountID": "https://example.org/resource/pages/acc3",
+                    "@type": "ex:Account",
                     "number": 600111332,
                     "amount": 2000000.01,
                     "interest": 0.05,
@@ -45,6 +98,7 @@
                 },
                 {
                     "AccountID": "https://example.org/resource/pages/acc4",
+                    "@type": "ex:Account",
                     "number": 600111331,
                     "amount": 20.12,
                     "interest": 0.001,
@@ -55,13 +109,15 @@
         },
         {
             "ClientID": "https://example.org/resource/pages/client3",
+            "@type": "ex:Client",
             "first_name": "Carlos",
             "last_name": "Sainz",
             "middle_name": [ "Vázquez", " de Castro"],
-            "email": "sainz@example.com",
+            "email": "mailto:sainz@example.com",
             "Accounts": [
                 {
                     "AccountID": "https://example.org/resource/pages/acc5",
+                    "@type": "ex:Account",
                     "number": 500500500,
                     "amount": 4001.20,
                     "interest": 0.02,
@@ -71,10 +127,11 @@
             "Banks": [ "https://example.org/resource/pages/bank1" ]
         },
         {
-             "ClientID": "https://example.org/resource/pages/client3",
-            "first_name": "Jonh",
+            "ClientID": "https://example.org/resource/pages/client4",
+            "@type": "ex:Client",
+            "first_name": "John",
             "last_name": "Nobody",
-            "email": "nobody@example.com"
+            "email": "mailto:nobody@example.com"
         }
     ]
 }

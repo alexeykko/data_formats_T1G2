@@ -4,75 +4,240 @@
     "description": "Schema with client as a root",
     "type": "object",
     "properties": {
-        "Clients":{
-    "type":"array",
-    "items": {
-        "type":"object",
-        "properties": {
-            "ClientID": {
-                "type":"string",
-                "format": "iri",
-                "pattern": "^https://example\\.org/resource/pages/.*$"
-            },
-            "first_name":{
-                "type":"string"
-            },
-            "middle_name":{
-                "type":"array",
-                "items": {
-                    "type":"string"
-                }
-            },
-            "last_name":{
-                "type":"string"
-            },
-            "email":{
-                "type":"string",
-                "format": "email"
-            },
-            "Accounts":{
-                "type":"array",
-                "items": {
-                    "Account":{
-                        "type":"object",
-                        "properties":{
-                            "AccountID": {
-                                "type":"string",
-                                "format": "iri",
-                                "pattern": "^https://example\\.org/resource/pages/.*$"
-                            },
-                            "number":{
-                                "type":"integer",
-                                "minimum":0
-                            },
-                            "amount":{
-                                "type":"number"
-                            },
-                            "interest":{
-                                "type":"number"
-                            },
-                            "account_at": {
-                                "type":"string",
-                                "format": "iri",
-                                "pattern": "^https://example\\.org/resource/pages/.*$"
-                            }
-
-                        }
-                    },"required": ["AccountID", "number", "amount", "interest", "account_at"]
-                }
-            },
-            "Banks":{
-                "type":"array",
-                "items": {
+        "@context":{
+            "type":"object",
+            "properties": {
+                "Clients":{
                     "type":"string",
-                    "format": "iri",
-                    "pattern": "^https://example\\.org/resource/pages/.*$"
+                    "pattern": "^@graph$"
+                },
+                "rdfs":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "rdf":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "xsd":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "foaf":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "ex":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "ex2":{
+                    "type":"string",
+                    "format": "iri"
+                },
+                "first_name":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string"
+                        },
+                        "@language":{
+                            "type":"string",
+                            "enum": ["en", "cs"]
+                        }
+                    },"required": ["@id", "@language"]
+                },
+                "last_name":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string"
+                        },
+                        "@language":{
+                            "type":"string",
+                            "enum": ["en", "cs"]
+                        }
+                    },"required": ["@id", "@language"]
+                },
+                "middle_name":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string"
+                        },
+                        "@language":{
+                            "type":"string",
+                            "enum": ["en", "cs"]
+                        }
+                    },"required": ["@id", "@language"]
+                },
+                "ClientID":{
+                    "type":"string",
+                    "enum": ["@id"]
+                },
+                "email":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string",
+                            "pattern": "^foaf:mbox$"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "enum": ["@id"]
+                        }
+                    },"required": ["@id", "@type"]
+                },
+                "Banks":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string",
+                            "pattern":"^ex:client_of$"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "pattern":"^@id$"
+                        }
+                    },"required": ["@id", "@type"]
+                },
+                "AccountID":{
+                    "type":"string",
+                    "pattern":"^@id$"
+                },
+                "Accounts":{
+                    "type": "object", 
+                    "@reverse":{
+                        "type":"string",
+                        "pattern":"^ex:account_of$"
+                    },"required": ["@reverse"]
+                },
+                "account_at":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string",
+                            "pattern":"^ex:account_at$"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "pattern":"^@id$"
+                        }
+                    },"required": ["@id", "@type"]
+                },
+                "number":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string",
+                            "pattern":"^ex:number$"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "pattern":"^xsd:integer$"
+                        }
+                    },"required": ["@id", "@type"]
+                },
+                "amount":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string",
+                            "pattern":"^ex:amount$"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "pattern":"^xsd:decimal$"
+                        }
+                    },"required": ["@id", "@type"]
+                },
+                "interest":{
+                    "type":"object",
+                    "properties": {
+                        "@id":{
+                            "type":"string",
+                            "pattern":"^ex:interest$"
+                        },
+                        "@type":{
+                            "type":"string",
+                            "pattern":"^xsd:decimal$"
+                        }
+                    },"required": ["@id", "@type"]
                 }
-            }
-            
+            },"required": ["Clients","rdfs", "rdf", "xsd", "foaf", "ex", "ex2", "first_name", "last_name","email", "ClientID","middle_name", "Banks", "AccountID", "Accounts", "account_at",
+            "number", "amount", "interest"]
         },
-        "required": ["ClientID", "first_name","last_name", "email"]
-    }
-    }
-}
+        "Clients":{
+            "type":"array",
+            "items": {
+                "type":"object",
+                "properties": {
+                    "ClientID": {
+                        "type":"string",
+                        "format": "iri",
+                        "pattern": "^https://example\\.org/resource/pages/.*$"
+                    },
+                    "@type": { "type": "string" },
+                    "first_name":{
+                        "type":"string"
+                    },
+                    "middle_name":{
+                        "type":"array",
+                        "items": {
+                            "type":"string"
+                        }
+                    },
+                    "last_name":{
+                        "type":"string"
+                    },
+                    "email":{
+                        "type":"string",
+                        "pattern": "^mailto:.*@.*$"
+                    },
+                    "Accounts":{
+                        "type":"array",
+                        "items": {
+                            "Account":{
+                                "type":"object",
+                                "properties":{
+                                    "AccountID": {
+                                        "type":"string",
+                                        "format": "iri",
+                                        "pattern": "^https://example\\.org/resource/pages/.*$"
+                                    },
+                                    "@type": { "type": "string" },
+                                    "number":{
+                                        "type":"integer",
+                                        "minimum":0
+                                    },
+                                    "amount":{
+                                        "type":"number"
+                                    },
+                                    "interest":{
+                                        "type":"number"
+                                    },
+                                    "account_at": {
+                                        "type":"string",
+                                        "format": "iri",
+                                        "pattern": "^https://example\\.org/resource/pages/.*$"
+                                    }
+
+                                }
+                            },"required": ["AccountID", "number", "amount", "interest", "account_at", "@type"]
+                        }
+                    },
+                    "Banks":{
+                        "type":"array",
+                        "items": {
+                            "type":"string",
+                            "format": "iri",
+                            "pattern": "^https://example\\.org/resource/pages/.*$"
+                        }
+                    }
+                    
+                },
+                "required": ["ClientID", "first_name","last_name", "email", "@type"]
+            }
+        }
+    },"required": ["Clients", "@context"]
 }
