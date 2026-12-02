@@ -1,0 +1,4 @@
+Rozdělení práce v týmu:
+- Lukáš Hepnar: Velká část JSONu, úprava data.ttl.
+- Oleksii Komarov: Většina XML.
+- Martin Komárek: Vytvoření JSON queries a finální kontrola.
