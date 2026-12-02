@@ -41,7 +41,7 @@ ex2:client3 a ex:Client;
     foaf:mbox <mailto:sainz@example.com>.
 
 ex2:client4 a ex:Client;
-    ex:first_name "Jonh"@en;
+    ex:first_name "John"@en;
     ex:last_name "Nobody"@en;
     foaf:mbox <mailto:nobody@example.com>.
 
@@ -123,7 +123,3 @@ ex2:acc5 a ex:Account;
     ex:interest 0.02;
     ex:account_at ex2:bank1;
     ex:account_of ex2:client3.
-
-ex2:person1 a ex:Person;
-    ex:first_name "Petr"@en;
-    ex:last_name "Novotny"@en.
