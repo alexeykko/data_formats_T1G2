@@ -1,0 +1,15 @@
+PREFIX ex: <http://example.org/vocabulary/>
+
+# Shows the client first name, last name and account number if the balance is greater than 5000
+# Results are sorted by account balance
+SELECT ?firstName ?lastName ?accountNumber
+WHERE {
+    ?account a ex:Account ;
+        ex:number ?accountNumber ;
+        ex:amount ?amount ;
+        ex:account_of ?client .
+    ?client ex:first_name ?firstName ;
+        ex:last_name ?lastName .
+    FILTER (?amount > 5000)
+}
+ORDER BY ?amount

@@ -1,0 +1,66 @@
+Domain Description
+This domain model represents a bank ecosystem. It contains Banks, their operating locations (Branches), employees, and clients who interact with the banks by creating and using bank accounts.
+
+
+Class: Bank
+Bank represents an institution that that provides banking services - maintains accounts, and operates branches.
+Attributes:
+- name: the name of a bank
+- bank number: unique bank number used as suffix of all maintained accounts
+Relationships:
+- branch of a bank [0..*]: physical branches operated by the bank
+- account of a bank [0..*]: bank accounts operated by the bank
+- client of a bank [0..*]: all customers using the banks services
+
+Class: Branch
+Represents a single physical location operated by a bank.
+Attributes:
+- opening hour: the time a branch starts providing services to their clients
+- closing hour: the time a branch stops providing services to their clients
+Relationships:
+- employed at [0..*]: the employees who work at the branch
+- branch of a bank [1..1]: bank the branch is operated by, branch is not allowed to operate without a bank
+
+Class: Person
+A generic class representing a human.
+Attributes:
+- first name: The given name of a person.
+- last name: The family name of a person.
+- middle name[0..*]: All names of a person that don't fit the other attributes, if any exist.
+
+Class: Employee
+A person who is, was or will be employed by a branch of a bank.
+Generalization: Inherits from Person class
+Attributes:
+-> inherited from Person class
+Relationships:
+- employed at [0..1]: The specific branch the employee is currently working for.
+
+Class: Client
+A person who can utilize banking services and own bank accounts.
+Generalization: Inherits from Person class
+Attributes:
+-> inherited from Person class
+- email: the e-mail address of a client used for communication
+Relationships:
+- client of a bank [0..*]: all banks a person interacts with in any way as a client
+- account of a client [0..*]: all bank accounts that are owned by a client
+
+Class: Account
+A bank account held by a client at a specific bank.
+Attributes:
+- number: the identification number of an account that combine with bank number identifies the account on a national level
+- amount: the current balance of the account, the value may be negative
+- interest: the yearly interest rate applied to the account balance
+Relationships:
+- account of a client [1..1]: the client who owns the account
+- account of a bank [1..1]: specific bank that operates the account
+
+
+
+
+
+
+
+
+

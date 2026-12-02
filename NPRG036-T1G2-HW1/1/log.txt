@@ -1,0 +1,5 @@
+Všichni: Diskuse a návrh diagramu, kontrola výstupů.
+
+Martin Komárek: Editace UML svg souboru, prvotní zpracování domain.txt.
+Lukáš Hepnar: Zpracování UML diagramu. Kontrola a tvorba domain.txt.
+Oleksii Komarov: Kontrola domain.txt.

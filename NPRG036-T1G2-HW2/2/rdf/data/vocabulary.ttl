@@ -1,0 +1,109 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.org/vocabulary/> .
+
+ex:Person a rdfs:Class ;
+	rdfs:label "Person"@en .
+
+ex:Employee a rdfs:Class ;
+	rdfs:label "Employee"@en ;
+	rdfs:subClassOf ex:Person .
+
+ex:Client a rdfs:Class ;
+	rdfs:label "Client"@en ;
+	rdfs:subClassOf ex:Person .
+
+ex:Bank a rdfs:Class ;
+	rdfs:label "Bank"@en .
+
+ex:Branch a rdfs:Class ;
+	rdfs:label "Branch"@en .
+
+ex:Account a rdfs:Class ;
+	rdfs:label "Account"@en .
+
+ex:first_name a rdf:Property ;
+	rdfs:label "First name"@en ;
+	rdfs:comment "The given name of a person."@en ;
+	rdfs:domain ex:Person ;
+	rdfs:range rdf:langString .
+
+ex:last_name a rdf:Property ;
+	rdfs:label "Last name"@en ;
+	rdfs:comment "The family name of a person."@en ;
+	rdfs:domain ex:Person ;
+	rdfs:range rdf:langString .
+
+ex:middle_name a rdf:Property ;
+	rdfs:label "Middle name"@en ;
+	rdfs:comment "All names of a person that aren't primary given name or family name."@en ;
+	rdfs:domain ex:Person ;
+	rdfs:range rdf:langString .
+
+foaf:mbox a rdf:Property ;
+	rdfs:label "Email"@en ;
+	rdfs:domain ex:Client ;
+	rdfs:range rdfs:Resource .
+
+ex:opening_hour a rdf:Property ;
+	rdfs:label "Opening hour"@en ;
+	rdfs:domain ex:Branch ;
+	rdfs:range xsd:time .
+
+ex:closing_hour a rdf:Property ;
+	rdfs:label "Closing hour"@en ;
+	rdfs:domain ex:Branch ;
+	rdfs:range xsd:time .
+
+ex:name a rdf:Property ;
+	rdfs:label "Name"@en ;
+	rdfs:domain ex:Bank ;
+	rdfs:range rdf:langString .
+
+ex:bank_number a rdf:Property ;
+	rdfs:label "Bank number"@en ;
+	rdfs:comment "unique bank number used as suffix of all maintained accounts"@en;
+	rdfs:domain ex:Bank ;
+	rdfs:range xsd:integer .
+
+ex:number a rdf:Property ;
+	rdfs:label "Account number"@en ;
+	rdfs:domain ex:Account ;
+	rdfs:range xsd:integer .
+
+ex:amount a rdf:Property ;
+	rdfs:label "Amount"@en ;
+	rdfs:domain ex:Account ;
+	rdfs:range xsd:decimal .
+
+ex:interest a rdf:Property ;
+	rdfs:label "Interest"@en ;
+	rdfs:domain ex:Account ;
+	rdfs:range xsd:decimal .
+
+ex:employed_at a rdf:Property ;
+	rdfs:label "Employed at"@en ;
+	rdfs:domain ex:Employee ;
+	rdfs:range ex:Branch .
+
+ex:branch_of a rdf:Property ;
+	rdfs:label "Branch of bank"@en ;
+	rdfs:domain ex:Branch ;
+	rdfs:range ex:Bank .
+ex:client_of a rdf:Property ;
+	rdfs:label "Client of a bank"@en ;
+	rdfs:domain ex:Client ;
+	rdfs:range ex:Bank .
+
+ex:account_at a rdf:Property ;
+	rdfs:label "Account at a bank"@en ;
+	rdfs:domain ex:Account ;
+	rdfs:range ex:Bank .
+
+ex:account_of a rdf:Property ;
+	rdfs:label "Account of a client"@en ;
+	rdfs:domain ex:Account ;
+	rdfs:range ex:Client .
+

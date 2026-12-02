@@ -1,0 +1,4 @@
+Rozdělení práce v týmu:
+- Lukáš Hepnar: Úprava modelu, tvorba RDF slovníku a RDF datových souborů
+- Oleksii Komarov: Vytvoření SPARQL dotazů a vypracování struktury dat a prvních dotazů pro LPG
+- Martin Komárek: Revize Cypher skriptů, dokončení Cypher dotazů, vytvoření LPG vizualizace a úprava do požadované formy

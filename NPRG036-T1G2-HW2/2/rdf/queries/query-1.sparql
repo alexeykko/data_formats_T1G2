@@ -1,0 +1,14 @@
+PREFIX ex: <http://example.org/vocabulary/>
+
+# Shows clients who own more than one bank account
+# Matches account_of property from Account to Client 
+# Filters only those clients with a count greater than 1 using HAVING
+SELECT ?firstName ?lastName (COUNT(?account) AS ?accountCount)
+WHERE {
+    ?account a ex:Account ;
+        ex:account_of ?client . 
+    ?client ex:first_name ?firstName ;
+        ex:last_name ?lastName .
+} 
+GROUP BY ?firstName ?lastName
+HAVING (COUNT(?account) > 1)

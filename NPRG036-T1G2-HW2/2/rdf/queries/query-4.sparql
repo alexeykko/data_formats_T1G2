@@ -1,0 +1,16 @@
+PREFIX ex: <http://example.org/vocabulary/>
+
+# Shows clients who have at least one account with an interest rate higher than 3%
+# Concatenates clients first and last name and calculates their total balance across all accounts
+SELECT ?fullName (SUM(?amount) AS ?totalBalance)
+WHERE {
+    ?client a ex:Client ;
+        ex:first_name ?fname ;
+        ex:last_name ?lname .
+    BIND(CONCAT(STR(?fname), " ", STR(?lname)) AS ?fullName)
+    ?account ex:account_of ?client ;
+        ex:interest ?interest ;
+        ex:amount ?amount .
+} 
+GROUP BY ?fullName
+HAVING (MAX(?interest) > 0.03)

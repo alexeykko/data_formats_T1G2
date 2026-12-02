@@ -1,0 +1,13 @@
+PREFIX ex: <http://example.org/vocabulary/>
+
+# Shows banks and the employees first name and last name working in their branches
+# Results are sorted by last name
+SELECT ?bankName ?empFirstName ?empLastName
+WHERE {
+    ?emp a ex:Employee ;
+        ex:first_name ?empFirstName ;
+        ex:last_name ?empLastName ;
+        ex:employed_at/ex:branch_of ?bank .
+    ?bank ex:name ?bankName .
+} 
+ORDER BY ?empLastName

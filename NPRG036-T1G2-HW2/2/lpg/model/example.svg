@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1950 700" width="100%" height="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 -5 10 10" refX="10" refY="0" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 -5 L 10 0 L 0 5 z" fill="#A6B7C8" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#2B2B2B" />
+
+  <g font-family="Fira Code, Consolas, monospace" font-size="16" fill="#A6B7C8">
+    <line x1="250" y1="365" x2="250" y2="285" stroke="#A6B7C8" stroke-width="2" marker-end="url(#arrow)" />
+    <line x1="380" y1="192" x2="685" y2="295" stroke="#A6B7C8" stroke-width="2" marker-end="url(#arrow)" />
+    <line x1="380" y1="458" x2="685" y2="355" stroke="#A6B7C8" stroke-width="2" marker-end="url(#arrow)" />
+    <line x1="1170" y1="325" x2="980" y2="325" stroke="#A6B7C8" stroke-width="2" marker-end="url(#arrow)" />
+    <line x1="1620" y1="325" x2="1430" y2="325" stroke="#A6B7C8" stroke-width="2" marker-end="url(#arrow)" />
+
+    <text x="260" y="330" font-weight="bold">:ACCOUNT_OF</text>
+    
+    <text x="530" y="235" text-anchor="middle" font-weight="bold">:CLIENT_OF</text>
+    
+    <text x="530" y="425" text-anchor="middle" font-weight="bold">:ACCOUNT_AT</text>
+
+    <text x="1075" y="315" text-anchor="middle" font-weight="bold">:BRANCH_OF</text>
+
+    <text x="1525" y="305" text-anchor="middle" font-weight="bold">:EMPLOYED_AT</text>
+    <text x="1525" y="350" text-anchor="middle" font-size="14">{from: 1990, to: 2010}</text>
+
+
+    <circle cx="250" cy="150" r="135" fill="#2B2B2B" stroke="#A6B7C8" stroke-width="2" />
+    <text x="250" y="90" text-anchor="middle" font-weight="bold">:Person:Client</text>
+    <text x="250" y="125" text-anchor="middle">firstName: "Jan"</text>
+    <text x="250" y="150" text-anchor="middle">lastName: "Novak"</text>
+    <text x="250" y="175" text-anchor="middle">middleName: ['Josef']</text>
+    <text x="250" y="200" text-anchor="middle">mail: "novak@post.cz"</text>
+
+    <circle cx="250" cy="500" r="135" fill="#2B2B2B" stroke="#A6B7C8" stroke-width="2" />
+    <text x="250" y="465" text-anchor="middle" font-weight="bold">:Account</text>
+    <text x="250" y="500" text-anchor="middle">number: 789537234</text>
+    <text x="250" y="525" text-anchor="middle">amount: 0.0</text>
+    <text x="250" y="550" text-anchor="middle">interest: 0.03</text>
+
+    <circle cx="830" cy="325" r="135" fill="#2B2B2B" stroke="#A6B7C8" stroke-width="2" />
+    <text x="830" y="295" text-anchor="middle" font-weight="bold">:Bank</text>
+    <text x="830" y="335" text-anchor="middle">name: "Big Bank"</text>
+    <text x="830" y="360" text-anchor="middle">bankNumber: 2000</text>
+
+    <circle cx="1300" cy="325" r="135" fill="#2B2B2B" stroke="#A6B7C8" stroke-width="2" />
+    <text x="1300" y="295" text-anchor="middle" font-weight="bold">:Branch</text>
+    <text x="1300" y="335" text-anchor="middle">openingHour: localtime('09:45')</text>
+    <text x="1300" y="360" text-anchor="middle">closingHour: localtime('19:00')</text>
+
+    <circle cx="1750" cy="325" r="135" fill="#2B2B2B" stroke="#A6B7C8" stroke-width="2" />
+    <text x="1750" y="305" text-anchor="middle" font-weight="bold">:Person:Employee</text>
+    <text x="1750" y="340" text-anchor="middle">firstName: "Jack"</text>
+    <text x="1750" y="365" text-anchor="middle">lastName: "Black"</text>
+    
+  </g>
+</svg>
