@@ -1,0 +1,6 @@
+id,number,amount,interest,client_id,bank_id
+acc1,789537234,0.0,0.03,client1,bank1
+acc2,789537231,60032.45,0.039,client1,bank2
+acc3,600111332,2000000.01,0.05,client2,bank3
+acc4,600111331,20.12,0.001,client2,bank3
+acc5,500500500,4001.20,0.02,client3,bank1

@@ -1,0 +1,120 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/resource/pages/acc1> a <http://example.org/vocabulary/Account>;
+  <http://example.org/vocabulary/account_at> <https://example.org/resource/pages/bank1>;
+  <http://example.org/vocabulary/account_of> <https://example.org/resource/pages/client1>;
+  <http://example.org/vocabulary/amount> 0.0;
+  <http://example.org/vocabulary/interest> 0.03;
+  <http://example.org/vocabulary/number> 789537234 .
+
+<https://example.org/resource/pages/acc2> a <http://example.org/vocabulary/Account>;
+  <http://example.org/vocabulary/account_at> <https://example.org/resource/pages/bank2>;
+  <http://example.org/vocabulary/account_of> <https://example.org/resource/pages/client1>;
+  <http://example.org/vocabulary/amount> 60032.45;
+  <http://example.org/vocabulary/interest> 0.039;
+  <http://example.org/vocabulary/number> 789537231 .
+
+<https://example.org/resource/pages/acc3> a <http://example.org/vocabulary/Account>;
+  <http://example.org/vocabulary/account_at> <https://example.org/resource/pages/bank3>;
+  <http://example.org/vocabulary/account_of> <https://example.org/resource/pages/client2>;
+  <http://example.org/vocabulary/amount> 2000000.01;
+  <http://example.org/vocabulary/interest> 0.05;
+  <http://example.org/vocabulary/number> 600111332 .
+
+<https://example.org/resource/pages/acc4> a <http://example.org/vocabulary/Account>;
+  <http://example.org/vocabulary/account_at> <https://example.org/resource/pages/bank3>;
+  <http://example.org/vocabulary/account_of> <https://example.org/resource/pages/client2>;
+  <http://example.org/vocabulary/amount> 20.12;
+  <http://example.org/vocabulary/interest> 0.001;
+  <http://example.org/vocabulary/number> 600111331 .
+
+<https://example.org/resource/pages/acc5> a <http://example.org/vocabulary/Account>;
+  <http://example.org/vocabulary/account_at> <https://example.org/resource/pages/bank1>;
+  <http://example.org/vocabulary/account_of> <https://example.org/resource/pages/client3>;
+  <http://example.org/vocabulary/amount> 4001.20;
+  <http://example.org/vocabulary/interest> 0.02;
+  <http://example.org/vocabulary/number> 500500500 .
+
+<https://example.org/resource/pages/bank4> a <http://example.org/vocabulary/Bank>;
+  <http://example.org/vocabulary/bank_number> 1111;
+  <http://example.org/vocabulary/name> "Empty Bank"@en .
+
+<https://example.org/resource/pages/branch1> a <http://example.org/vocabulary/Branch>;
+  <http://example.org/vocabulary/branch_of> <https://example.org/resource/pages/bank1>;
+  <http://example.org/vocabulary/closing_hour> "16:00:00Z"^^xsd:time;
+  <http://example.org/vocabulary/opening_hour> "09:30:00Z"^^xsd:time .
+
+<https://example.org/resource/pages/branch3> a <http://example.org/vocabulary/Branch>;
+  <http://example.org/vocabulary/branch_of> <https://example.org/resource/pages/bank1>;
+  <http://example.org/vocabulary/closing_hour> "14:30:00Z"^^xsd:time;
+  <http://example.org/vocabulary/opening_hour> "07:00:00Z"^^xsd:time .
+
+<https://example.org/resource/pages/client4> a <http://example.org/vocabulary/Client>;
+  <http://example.org/vocabulary/first_name> "John"@en;
+  <http://example.org/vocabulary/last_name> "Nobody"@en;
+  foaf:mbox <mailto:nobody@example.com> .
+
+<https://example.org/resource/pages/empl1> a <http://example.org/vocabulary/Employee>;
+  <http://example.org/vocabulary/employed_at> <https://example.org/resource/pages/branch2>;
+  <http://example.org/vocabulary/first_name> "Jack"@en;
+  <http://example.org/vocabulary/last_name> "Black"@en .
+
+<https://example.org/resource/pages/empl2> a <http://example.org/vocabulary/Employee>;
+  <http://example.org/vocabulary/employed_at> <https://example.org/resource/pages/branch2>;
+  <http://example.org/vocabulary/first_name> "Trevor"@en;
+  <http://example.org/vocabulary/last_name> "Smith"@en .
+
+<https://example.org/resource/pages/empl3> a <http://example.org/vocabulary/Employee>;
+  <http://example.org/vocabulary/employed_at> <https://example.org/resource/pages/branch4>;
+  <http://example.org/vocabulary/first_name> "Jane"@en;
+  <http://example.org/vocabulary/last_name> "Smith"@en .
+
+<https://example.org/resource/pages/empl4> a <http://example.org/vocabulary/Employee>;
+  <http://example.org/vocabulary/first_name> "Josh"@en;
+  <http://example.org/vocabulary/last_name> "Williams"@en .
+
+<https://example.org/resource/pages/branch4> a <http://example.org/vocabulary/Branch>;
+  <http://example.org/vocabulary/branch_of> <https://example.org/resource/pages/bank2>;
+  <http://example.org/vocabulary/closing_hour> "12:00:00Z"^^xsd:time;
+  <http://example.org/vocabulary/opening_hour> "10:30:00Z"^^xsd:time .
+
+<https://example.org/resource/pages/client3> a <http://example.org/vocabulary/Client>;
+  <http://example.org/vocabulary/client_of> <https://example.org/resource/pages/bank1>;
+  <http://example.org/vocabulary/first_name> "Carlos"@en;
+  <http://example.org/vocabulary/last_name> "Sainz"@en;
+  <http://example.org/vocabulary/middle_name> "Vázquez"@en,
+    " de Castro"@en;
+  foaf:mbox <mailto:sainz@example.com> .
+
+<https://example.org/resource/pages/branch2> a <http://example.org/vocabulary/Branch>;
+  <http://example.org/vocabulary/branch_of> <https://example.org/resource/pages/bank1>;
+  <http://example.org/vocabulary/closing_hour> "19:00:00Z"^^xsd:time;
+  <http://example.org/vocabulary/opening_hour> "09:45:00Z"^^xsd:time .
+
+<https://example.org/resource/pages/client1> a <http://example.org/vocabulary/Client>;
+  <http://example.org/vocabulary/client_of> <https://example.org/resource/pages/bank1>,
+    <https://example.org/resource/pages/bank2>;
+  <http://example.org/vocabulary/first_name> "Jan"@en;
+  <http://example.org/vocabulary/last_name> "Novak"@en;
+  <http://example.org/vocabulary/middle_name> "Josef"@en;
+  foaf:mbox <mailto:novak@example.com> .
+
+<https://example.org/resource/pages/client2> a <http://example.org/vocabulary/Client>;
+  <http://example.org/vocabulary/client_of> <https://example.org/resource/pages/bank3>;
+  <http://example.org/vocabulary/first_name> "John"@en;
+  <http://example.org/vocabulary/last_name> "Smith"@en;
+  foaf:mbox <mailto:smith@example.com> .
+
+<https://example.org/resource/pages/bank2> a <http://example.org/vocabulary/Bank>;
+  <http://example.org/vocabulary/bank_number> 3333;
+  <http://example.org/vocabulary/name> "International Bank"@en .
+
+<https://example.org/resource/pages/bank3> a <http://example.org/vocabulary/Bank>;
+  <http://example.org/vocabulary/bank_number> 9090;
+  <http://example.org/vocabulary/name> "Western Private Bank"@en .
+
+<https://example.org/resource/pages/bank1> a <http://example.org/vocabulary/Bank>;
+  <http://example.org/vocabulary/bank_number> 2000;
+  <http://example.org/vocabulary/name> "Big Bank"@en .

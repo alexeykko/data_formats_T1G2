@@ -1,0 +1,370 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "tables": [
+    {
+      "url": "data-1.csv",
+      "dc:title": "Persons",
+      "tableSchema": {
+        "aboutUrl": "https://example.org/resource/pages/{id}",
+        "primaryKey": "id",
+        "columns": [
+          {
+            "name": "id",
+            "titles": "id",
+            "datatype": "string",
+            "required": true,
+            "suppressOutput": true
+          },
+          {
+            "name": "first_name",
+            "titles": "first_name",
+            "lang": "en",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/first_name"
+          },
+          {
+            "name": "last_name",
+            "titles": "last_name",
+            "lang": "en",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/last_name"
+          }
+        ]
+      }
+    },
+    {
+      "url": "data-2.csv",
+      "dc:title": "Person Middle Names",
+      "tableSchema": {
+        "aboutUrl": "https://example.org/resource/pages/{person_id}",
+        "primaryKey": ["person_id", "middle_name"],
+        "foreignKeys": [
+          {
+            "columnReference": "person_id",
+            "reference": {
+              "resource": "data-1.csv",
+              "columnReference": "id"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "person_id",
+            "titles": "person_id",
+            "datatype": "string",
+            "required": true,
+            "suppressOutput": true
+          },
+          {
+            "name": "middle_name",
+            "titles": "middle_name",
+            "lang": "en",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/middle_name"
+          }
+        ]
+      }
+    },
+    {
+      "url": "data-3.csv",
+      "dc:title": "Clients",
+      "tableSchema": {
+        "aboutUrl": "https://example.org/resource/pages/{id}",
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "columnReference": "id",
+            "reference": {
+              "resource": "data-1.csv",
+              "columnReference": "id"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "titles": "id",
+            "datatype": "string",
+            "required": true,
+            "suppressOutput": true
+          },
+          {
+            "name": "email",
+            "titles": "email",
+            "datatype": "string",
+            "required": true,
+            "propertyUrl": "foaf:mbox",
+            "valueUrl": "mailto:{+email}"
+          },
+          {
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "http://example.org/vocabulary/Client"
+          }
+        ]
+      }
+    },
+    {
+      "url": "data-4.csv",
+      "dc:title": "Banks",
+      "tableSchema": {
+        "aboutUrl": "https://example.org/resource/pages/{id}",
+        "primaryKey": "id",
+        "columns": [
+          {
+            "name": "id",
+            "titles": "id",
+            "datatype": "string",
+            "required": true,
+            "suppressOutput": true
+          },
+          {
+            "name": "name",
+            "titles": "name",
+            "lang": "en",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/name"
+          },
+          {
+            "name": "bank_number",
+            "titles": "bank_number",
+            "datatype": {
+              "base": "integer",
+              "minimum": 1000,
+              "maximum": 9999
+            },
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/bank_number"
+          },
+          {
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "http://example.org/vocabulary/Bank"
+          }
+        ]
+      }
+    },
+    {
+      "url": "data-5.csv",
+      "dc:title": "Branches",
+      "tableSchema": {
+        "aboutUrl": "https://example.org/resource/pages/{id}",
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "columnReference": "bank_id",
+            "reference": {
+              "resource": "data-4.csv",
+              "columnReference": "id"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "titles": "id",
+            "datatype": "string",
+            "required": true,
+            "suppressOutput": true
+          },
+          {
+            "name": "opening_hour",
+            "titles": "opening_hour",
+            "datatype": "time",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/opening_hour"
+          },
+          {
+            "name": "closing_hour",
+            "titles": "closing_hour",
+            "datatype": "time",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/closing_hour"
+          },
+          {
+            "name": "bank_id",
+            "titles": "bank_id",
+            "datatype": "string",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/branch_of",
+            "valueUrl": "https://example.org/resource/pages/{bank_id}"
+          },
+          {
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "http://example.org/vocabulary/Branch"
+          }
+        ]
+      }
+    },
+    {
+      "url": "data-6.csv",
+      "dc:title": "Employees",
+      "tableSchema": {
+        "aboutUrl": "https://example.org/resource/pages/{id}",
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "columnReference": "id",
+            "reference": {
+              "resource": "data-1.csv",
+              "columnReference": "id"
+            }
+          },
+          {
+            "columnReference": "branch_id",
+            "reference": {
+              "resource": "data-5.csv",
+              "columnReference": "id"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "titles": "id",
+            "datatype": "string",
+            "required": true,
+            "suppressOutput": true
+          },
+          {
+            "name": "branch_id",
+            "titles": "branch_id",
+            "datatype": "string",
+            "propertyUrl": "http://example.org/vocabulary/employed_at",
+            "valueUrl": "https://example.org/resource/pages/{branch_id}"
+          },
+          {
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "http://example.org/vocabulary/Employee"
+          }
+        ]
+      }
+    },
+    {
+      "url": "data-7.csv",
+      "dc:title": "Accounts",
+      "tableSchema": {
+        "aboutUrl": "https://example.org/resource/pages/{id}",
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "columnReference": "client_id",
+            "reference": {
+              "resource": "data-3.csv",
+              "columnReference": "id"
+            }
+          },
+          {
+            "columnReference": "bank_id",
+            "reference": {
+              "resource": "data-4.csv",
+              "columnReference": "id"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "titles": "id",
+            "datatype": "string",
+            "required": true,
+            "suppressOutput": true
+          },
+          {
+            "name": "number",
+            "titles": "number",
+            "datatype": {
+              "base": "integer",
+              "minimum": 0
+            },
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/number"
+          },
+          {
+            "name": "amount",
+            "titles": "amount",
+            "datatype": "decimal",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/amount"
+          },
+          {
+            "name": "interest",
+            "titles": "interest",
+            "datatype": "decimal",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/interest"
+          },
+          {
+            "name": "client_id",
+            "titles": "client_id",
+            "datatype": "string",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/account_of",
+            "valueUrl": "https://example.org/resource/pages/{client_id}"
+          },
+          {
+            "name": "bank_id",
+            "titles": "bank_id",
+            "datatype": "string",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/account_at",
+            "valueUrl": "https://example.org/resource/pages/{bank_id}"
+          },
+          {
+            "virtual": true,
+            "propertyUrl": "rdf:type",
+            "valueUrl": "http://example.org/vocabulary/Account"
+          }
+        ]
+      }
+    },
+    {
+      "url": "data-8.csv",
+      "dc:title": "Client Banks",
+      "tableSchema": {
+        "aboutUrl": "https://example.org/resource/pages/{client_id}",
+        "primaryKey": ["client_id", "bank_id"],
+        "foreignKeys": [
+          {
+            "columnReference": "client_id",
+            "reference": {
+              "resource": "data-3.csv",
+              "columnReference": "id"
+            }
+          },
+          {
+            "columnReference": "bank_id",
+            "reference": {
+              "resource": "data-4.csv",
+              "columnReference": "id"
+            }
+          }
+        ],
+        "columns": [
+          {
+            "name": "client_id",
+            "titles": "client_id",
+            "datatype": "string",
+            "required": true,
+            "suppressOutput": true
+          },
+          {
+            "name": "bank_id",
+            "titles": "bank_id",
+            "datatype": "string",
+            "required": true,
+            "propertyUrl": "http://example.org/vocabulary/client_of",
+            "valueUrl": "https://example.org/resource/pages/{bank_id}"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+id,opening_hour,closing_hour,bank_id
+branch1,09:30:00Z,16:00:00Z,bank1
+branch2,09:45:00Z,19:00:00Z,bank1
+branch3,07:00:00Z,14:30:00Z,bank1
+branch4,10:30:00Z,12:00:00Z,bank2
