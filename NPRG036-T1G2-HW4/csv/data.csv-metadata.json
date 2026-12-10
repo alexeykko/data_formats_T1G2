@@ -6,8 +6,10 @@
     }
   ],
   "@type": "TableGroup",
+  "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
   "tables": [
     {
+      "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
       "@type": "Table",
       "url": "data-1.csv",
       "dc:title": "People",
@@ -44,6 +46,7 @@
       }
     },
     {
+      "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
       "@type": "Table",
       "url": "data-2.csv",
       "dc:title": "Person Middle Names",
@@ -81,6 +84,7 @@
       }
     },
     {
+      "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
       "@type": "Table",
       "url": "data-3.csv",
       "dc:title": "Clients",
@@ -124,6 +128,7 @@
       }
     },
     {
+      "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
       "@type": "Table",
       "url": "data-4.csv",
       "dc:title": "Banks",
@@ -169,6 +174,7 @@
       }
     },
     {
+      "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
       "@type": "Table",
       "url": "data-5.csv",
       "dc:title": "Branches",
@@ -228,6 +234,7 @@
       }
     },
     {
+      "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
       "@type": "Table",
       "url": "data-6.csv",
       "dc:title": "Employees",
@@ -277,6 +284,7 @@
       }
     },
     {
+      "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
       "@type": "Table",
       "url": "data-7.csv",
       "dc:title": "Accounts",
@@ -363,6 +371,7 @@
       }
     },
     {
+      "@id": "https://example.org/schemata/csv/data.csv-metadata.json",
       "@type": "Table",
       "url": "data-8.csv",
       "dc:title": "Client Banks",
