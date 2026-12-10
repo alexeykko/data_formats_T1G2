@@ -10,7 +10,7 @@
     {
       "@type": "Table",
       "url": "data-1.csv",
-      "dc:title": "Persons",
+      "dc:title": "People",
       "tableSchema": {
         "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{id}",
