@@ -5,15 +5,19 @@
       "@language": "en"
     }
   ],
+  "@type": "TableGroup",
   "tables": [
     {
+      "@type": "Table",
       "url": "data-1.csv",
       "dc:title": "Persons",
       "tableSchema": {
+        "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{id}",
         "primaryKey": "id",
         "columns": [
           {
+            "@type": "Column",
             "name": "id",
             "titles": "id",
             "datatype": "string",
@@ -21,6 +25,7 @@
             "suppressOutput": true
           },
           {
+            "@type": "Column",
             "name": "first_name",
             "titles": "first_name",
             "lang": "en",
@@ -28,6 +33,7 @@
             "propertyUrl": "http://example.org/vocabulary/first_name"
           },
           {
+            "@type": "Column",
             "name": "last_name",
             "titles": "last_name",
             "lang": "en",
@@ -38,9 +44,11 @@
       }
     },
     {
+      "@type": "Table",
       "url": "data-2.csv",
       "dc:title": "Person Middle Names",
       "tableSchema": {
+        "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{person_id}",
         "primaryKey": ["person_id", "middle_name"],
         "foreignKeys": [
@@ -54,6 +62,7 @@
         ],
         "columns": [
           {
+            "@type": "Column",
             "name": "person_id",
             "titles": "person_id",
             "datatype": "string",
@@ -61,6 +70,7 @@
             "suppressOutput": true
           },
           {
+            "@type": "Column",
             "name": "middle_name",
             "titles": "middle_name",
             "lang": "en",
@@ -71,9 +81,11 @@
       }
     },
     {
+      "@type": "Table",
       "url": "data-3.csv",
       "dc:title": "Clients",
       "tableSchema": {
+        "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{id}",
         "primaryKey": "id",
         "foreignKeys": [
@@ -87,6 +99,7 @@
         ],
         "columns": [
           {
+            "@type": "Column",
             "name": "id",
             "titles": "id",
             "datatype": "string",
@@ -94,6 +107,7 @@
             "suppressOutput": true
           },
           {
+            "@type": "Column",
             "name": "email",
             "titles": "email",
             "datatype": "string",
@@ -110,13 +124,16 @@
       }
     },
     {
+      "@type": "Table",
       "url": "data-4.csv",
       "dc:title": "Banks",
       "tableSchema": {
+        "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{id}",
         "primaryKey": "id",
         "columns": [
           {
+            "@type": "Column",
             "name": "id",
             "titles": "id",
             "datatype": "string",
@@ -124,6 +141,7 @@
             "suppressOutput": true
           },
           {
+            "@type": "Column",
             "name": "name",
             "titles": "name",
             "lang": "en",
@@ -131,6 +149,7 @@
             "propertyUrl": "http://example.org/vocabulary/name"
           },
           {
+            "@type": "Column",
             "name": "bank_number",
             "titles": "bank_number",
             "datatype": {
@@ -150,9 +169,11 @@
       }
     },
     {
+      "@type": "Table",
       "url": "data-5.csv",
       "dc:title": "Branches",
       "tableSchema": {
+        "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{id}",
         "primaryKey": "id",
         "foreignKeys": [
@@ -166,6 +187,7 @@
         ],
         "columns": [
           {
+            "@type": "Column",
             "name": "id",
             "titles": "id",
             "datatype": "string",
@@ -173,6 +195,7 @@
             "suppressOutput": true
           },
           {
+            "@type": "Column",
             "name": "opening_hour",
             "titles": "opening_hour",
             "datatype": "time",
@@ -180,6 +203,7 @@
             "propertyUrl": "http://example.org/vocabulary/opening_hour"
           },
           {
+            "@type": "Column",
             "name": "closing_hour",
             "titles": "closing_hour",
             "datatype": "time",
@@ -187,6 +211,7 @@
             "propertyUrl": "http://example.org/vocabulary/closing_hour"
           },
           {
+            "@type": "Column",
             "name": "bank_id",
             "titles": "bank_id",
             "datatype": "string",
@@ -203,9 +228,11 @@
       }
     },
     {
+      "@type": "Table",
       "url": "data-6.csv",
       "dc:title": "Employees",
       "tableSchema": {
+        "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{id}",
         "primaryKey": "id",
         "foreignKeys": [
@@ -226,6 +253,7 @@
         ],
         "columns": [
           {
+            "@type": "Column",
             "name": "id",
             "titles": "id",
             "datatype": "string",
@@ -233,6 +261,7 @@
             "suppressOutput": true
           },
           {
+            "@type": "Column",
             "name": "branch_id",
             "titles": "branch_id",
             "datatype": "string",
@@ -248,9 +277,11 @@
       }
     },
     {
+      "@type": "Table",
       "url": "data-7.csv",
       "dc:title": "Accounts",
       "tableSchema": {
+        "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{id}",
         "primaryKey": "id",
         "foreignKeys": [
@@ -271,6 +302,7 @@
         ],
         "columns": [
           {
+            "@type": "Column",
             "name": "id",
             "titles": "id",
             "datatype": "string",
@@ -278,6 +310,7 @@
             "suppressOutput": true
           },
           {
+            "@type": "Column",
             "name": "number",
             "titles": "number",
             "datatype": {
@@ -288,6 +321,7 @@
             "propertyUrl": "http://example.org/vocabulary/number"
           },
           {
+            "@type": "Column",
             "name": "amount",
             "titles": "amount",
             "datatype": "decimal",
@@ -295,6 +329,7 @@
             "propertyUrl": "http://example.org/vocabulary/amount"
           },
           {
+            "@type": "Column",
             "name": "interest",
             "titles": "interest",
             "datatype": "decimal",
@@ -302,6 +337,7 @@
             "propertyUrl": "http://example.org/vocabulary/interest"
           },
           {
+            "@type": "Column",
             "name": "client_id",
             "titles": "client_id",
             "datatype": "string",
@@ -310,6 +346,7 @@
             "valueUrl": "https://example.org/resource/pages/{client_id}"
           },
           {
+            "@type": "Column",
             "name": "bank_id",
             "titles": "bank_id",
             "datatype": "string",
@@ -326,9 +363,11 @@
       }
     },
     {
+      "@type": "Table",
       "url": "data-8.csv",
       "dc:title": "Client Banks",
       "tableSchema": {
+        "@type": "Schema",
         "aboutUrl": "https://example.org/resource/pages/{client_id}",
         "primaryKey": ["client_id", "bank_id"],
         "foreignKeys": [
@@ -349,6 +388,7 @@
         ],
         "columns": [
           {
+            "@type": "Column",
             "name": "client_id",
             "titles": "client_id",
             "datatype": "string",
@@ -356,6 +396,7 @@
             "suppressOutput": true
           },
           {
+            "@type": "Column",
             "name": "bank_id",
             "titles": "bank_id",
             "datatype": "string",
