@@ -13,9 +13,9 @@
 
     <xsl:template match="Client">
         <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; a ex:Client .&#10;</xsl:text>
-        <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; ex:first_name "</xsl:text><xsl:value-of select="first_name"/><xsl:text>"@en .&#10;</xsl:text>
+        <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; ex:first_name "</xsl:text><xsl:value-of select="first_name"/><xsl:text>"@</xsl:text><xsl:value-of select="first_name/@xml:lang"/><xsl:text> .&#10;</xsl:text>
         <xsl:apply-templates select="middle_name"/>
-        <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; ex:last_name "</xsl:text><xsl:value-of select="last_name"/><xsl:text>"@en .&#10;</xsl:text>
+        <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; ex:last_name "</xsl:text><xsl:value-of select="last_name"/><xsl:text>"@</xsl:text><xsl:value-of select="last_name/@xml:lang"/><xsl:text> .&#10;</xsl:text>
         <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; foaf:mbox &lt;mailto:</xsl:text><xsl:value-of select="e-mail"/><xsl:text>&gt; .&#10;</xsl:text>
         <xsl:apply-templates select="client_of"/>
         <xsl:apply-templates select="Account"/>
@@ -23,7 +23,7 @@
     </xsl:template>
 
     <xsl:template match="middle_name">
-        <xsl:text>&lt;</xsl:text><xsl:value-of select="../@id"/><xsl:text>&gt; ex:middle_name "</xsl:text><xsl:value-of select="."/><xsl:text>"@en .&#10;</xsl:text>
+        <xsl:text>&lt;</xsl:text><xsl:value-of select="../@id"/><xsl:text>&gt; ex:middle_name "</xsl:text><xsl:value-of select="."/><xsl:text>"@</xsl:text><xsl:value-of select="@xml:lang"/><xsl:text> .&#10;</xsl:text>
     </xsl:template>
 
     <xsl:template match="client_of">

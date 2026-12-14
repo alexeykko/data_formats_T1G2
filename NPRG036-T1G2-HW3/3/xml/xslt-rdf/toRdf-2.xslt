@@ -13,7 +13,7 @@
 
     <xsl:template match="Bank">
         <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; a ex:Bank .&#10;</xsl:text>
-        <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; ex:name "</xsl:text><xsl:value-of select="name"/><xsl:text>"@en .&#10;</xsl:text>
+        <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; ex:name "</xsl:text><xsl:value-of select="name"/><xsl:text>"@</xsl:text><xsl:value-of select="name/@xml:lang"/><xsl:text> .&#10;</xsl:text>
         <xsl:text>&lt;</xsl:text><xsl:value-of select="@id"/><xsl:text>&gt; ex:bank_number "</xsl:text><xsl:value-of select="bank_number"/><xsl:text>"^^xsd:integer .&#10;</xsl:text>
         <xsl:apply-templates select="Branch"/>
         <xsl:text>&#10;</xsl:text>
