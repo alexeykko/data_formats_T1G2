@@ -64,16 +64,16 @@
                     "AccountID": "https://example.org/resource/pages/acc1",
                     "@type": "ex:Account",
                     "number": 789537234,
-                    "amount": 0.0,
-                    "interest": 0.03,
+                    "amount": "0.0",
+                    "interest": "0.03",
                     "account_at": "https://example.org/resource/pages/bank1"
                 },
                 {
                     "AccountID": "https://example.org/resource/pages/acc2",
                     "@type": "ex:Account",
                     "number": 789537231,
-                    "amount": 60032.45,
-                    "interest": 0.039,
+                    "amount": "60032.45",
+                    "interest": "0.039",
                     "account_at": "https://example.org/resource/pages/bank2"
                 }
             ],
@@ -92,16 +92,16 @@
                     "AccountID": "https://example.org/resource/pages/acc3",
                     "@type": "ex:Account",
                     "number": 600111332,
-                    "amount": 2000000.01,
-                    "interest": 0.05,
+                    "amount": "2000000.01",
+                    "interest": "0.05",
                     "account_at": "https://example.org/resource/pages/bank3"
                 },
                 {
                     "AccountID": "https://example.org/resource/pages/acc4",
                     "@type": "ex:Account",
                     "number": 600111331,
-                    "amount": 20.12,
-                    "interest": 0.001,
+                    "amount": "20.12",
+                    "interest": "0.001",
                     "account_at": "https://example.org/resource/pages/bank3"
                 }
             ],
@@ -119,8 +119,8 @@
                     "AccountID": "https://example.org/resource/pages/acc5",
                     "@type": "ex:Account",
                     "number": 500500500,
-                    "amount": 4001.20,
-                    "interest": 0.02,
+                    "amount": "4001.20",
+                    "interest": "0.02",
                     "account_at": "https://example.org/resource/pages/bank1"
                 }
             ],

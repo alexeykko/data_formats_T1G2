@@ -210,10 +210,10 @@
                                     "minimum":0
                                 },
                                 "amount":{
-                                    "type":"number"
+                                    "type":"string"
                                 },
                                 "interest":{
-                                    "type":"number"
+                                    "type":"string"
                                 },
                                 "account_at": {
                                     "type":"string",
