@@ -197,31 +197,28 @@
                     "Accounts":{
                         "type":"array",
                         "items": {
-                            "Account":{
-                                "type":"object",
-                                "properties":{
-                                    "AccountID": {
-                                        "type":"string",
-                                        "format": "iri",
-                                        "pattern": "^https://example\\.org/resource/pages/.*$"
-                                    },
-                                    "@type": { "type": "string" },
-                                    "number":{
-                                        "type":"integer",
-                                        "minimum":0
-                                    },
-                                    "amount":{
-                                        "type":"number"
-                                    },
-                                    "interest":{
-                                        "type":"number"
-                                    },
-                                    "account_at": {
-                                        "type":"string",
-                                        "format": "iri",
-                                        "pattern": "^https://example\\.org/resource/pages/.*$"
-                                    }
-
+                            "type": "object",
+                            "properties":{
+                                "AccountID": {
+                                    "type":"string",
+                                    "format": "iri",
+                                    "pattern": "^https://example\\.org/resource/pages/.*$"
+                                },
+                                "@type": { "type": "string" },
+                                "number":{
+                                    "type":"integer",
+                                    "minimum":0
+                                },
+                                "amount":{
+                                    "type":"number"
+                                },
+                                "interest":{
+                                    "type":"number"
+                                },
+                                "account_at": {
+                                    "type":"string",
+                                    "format": "iri",
+                                    "pattern": "^https://example\\.org/resource/pages/.*$"
                                 }
                             },"required": ["AccountID", "number", "amount", "interest", "account_at", "@type"]
                         }
