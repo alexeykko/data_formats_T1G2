@@ -1,0 +1,4 @@
+Rozdělení práce v týmu:
+- Martin Komárek: Tvorba CSV souborů, CSVW deskriptoru, generování RDF, vytvoření relačního modelu (relational.svg), opravy připomínek k HW3 a finální úpravy a validace HW4.
+- Lukáš Hepnar: Doplnění @type a @id v CSVW deskriptoru, opravy JSON části v HW3.
+- Oleksii Komarov: Kontrola a konzultace.
